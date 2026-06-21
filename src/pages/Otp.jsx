@@ -12,7 +12,7 @@ export default function Otp() {
   
   const [phoneNumber] = useState(authData.phoneNumber || '+255 777 123 4567');
   const [otp, setOtp] = useState(['', '', '', '']);
-  const [timer, setTimer] = useState(40);
+  const [timer, setTimer] = useState(20);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -204,7 +204,7 @@ export default function Otp() {
 
       if (response.ok) {
         setOtp(['', '', '', '']);
-        setTimer(40);
+        setTimer(20);
         otpRefs[0].current?.focus();
       }
     } catch (error) {
@@ -291,7 +291,7 @@ export default function Otp() {
               onClick={() => {
                 setShowTimeoutModal(false);
                 setOtp(['', '', '', '']);
-                setTimer(40);
+                setTimer(20);
                 otpRefs[0].current?.focus();
               }}
             >
